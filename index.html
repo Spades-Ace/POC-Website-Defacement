@@ -3,67 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Defaced</title>
-    <style>
-        /* Full-screen background GIF */
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: url('https://media1.tenor.com/m/FcA59Dz2qf0AAAAd/watch-dogs2-dedsec.gif') no-repeat center center fixed;
-            background-size: cover;
-            font-family: Arial, sans-serif;
-            color: white;
-            text-align: center;
-            cursor: pointer;
-        }
-
-        /* Typewriter effect */
-        .typewriter h1 {
-            overflow: hidden;
-            border-right: .15em solid #8A2BE2; /* Neon purple caret */
-            white-space: nowrap;
-            margin: 0 auto;
-            animation: typing 3s steps(30, end), blink-caret .75s step-end infinite, glow 1.5s infinite alternate;
-            color: #8A2BE2; /* Neon purple text */
-            text-shadow: 0 0 5px #8A2BE2, 0 0 10px #8A2BE2, 0 0 20px #8A2BE2;
-        }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        @keyframes blink-caret {
-            from, to { border-color: transparent; }
-            50% { border-color: #8A2BE2; }
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 5px #8A2BE2, 0 0 10px #8A2BE2, 0 0 20px #8A2BE2; }
-            to { text-shadow: 0 0 10px #8A2BE2, 0 0 20px #8A2BE2, 0 0 30px #8A2BE2; }
-        }
-
-        /* Transparent iframe for clickjacking effect */
-        iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: transparent;
-            pointer-events: none;
-        }
-    </style>
+    <title>FireCompass POC Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 </head>
-<body onclick="window.open('https://firecompass.com', '_blank')"></body>
-    <div class="typewriter">
-        <h1>Contact FireCompass.</h1>
+<body>
+
+    <!-- Background Canvas for Particle Network -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Intro Animation Layer (HUD Style) -->
+    <div class="intro-container">
+        <div class="hud-wrapper">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="core"></div>
+            <div class="logo-text">FIRECOMPASS</div>
+        </div>
+        
+        <div class="enter-btn-container">
+            <button id="enter-dashboard" class="enter-btn">Initialize System</button>
+        </div>
     </div>
-    <iframe></iframe>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <nav class="nav-bar">
+            <div class="nav-logo">FIRECOMPASS <span style="color:#fff; font-weight:300;">POC</span></div>
+        </nav>
+
+        <div class="content-grid">
+            <!-- Phishing Module -->
+            <div class="feature-card" data-link="login.html">
+                <div class="feature-icon">🎣</div>
+                <h3>Phishing Simulation</h3>
+                <p>Launch a full-screen deceptive login page to demonstrate credential harvesting risks.</p>
+            </div>
+
+            <!-- Defacement Module -->
+            <div class="feature-card" data-link="defacement.html">
+                <div class="feature-icon">🏴‍☠️</div>
+                <h3>Website Defacement</h3>
+                <p>Simulate a visual takeover of a web asset with aggressive animations and overlays.</p>
+            </div>
+
+            <!-- XSS Module -->
+            <div class="feature-card" data-link="tools.html">
+                <div class="feature-icon">💉</div>
+                <h3>XSS & Injection</h3>
+                <p>Test Cross-Site Scripting triggers and payload execution in a controlled environment.</p>
+            </div>
+
+            <!-- Data Exposure Module -->
+            <div class="feature-card" data-link="tools.html">
+                <div class="feature-icon">🍪</div>
+                <h3>Data Exposure</h3>
+                <p>Demonstrate sensitive data leakage via cookies and local storage access.</p>
+            </div>
+
+            <!-- Iframe Emulator Module -->
+            <div class="feature-card" data-link="iframe_emulator.html">
+                <div class="feature-icon">🌐</div>
+                <h3>Iframe Emulator</h3>
+                <p>Test clickjacking vulnerabilities or view external sites within a controlled iframe environment.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
 </body>
 </html>

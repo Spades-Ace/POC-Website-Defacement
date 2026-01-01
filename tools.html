@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Tools - FireCompass POC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+    <div class="tool-container">
+        <button class="back-btn" onclick="window.location.href='index.html'">← Back to Dashboard</button>
+        
+        <h1>Vulnerability Simulations</h1>
+
+        <!-- XSS Tool -->
+        <div class="tool-card">
+            <h2>Cross-Site Scripting (XSS)</h2>
+            <p>This button simulates a stored XSS payload triggering on the client side.</p>
+            <button class="btn-primary" onclick="triggerXSS()">Execute Payload</button>
+        </div>
+
+        <!-- Cookie Tool -->
+        <div class="tool-card">
+            <h2>Sensitive Data Exposure</h2>
+            <p>Attempt to access and display session cookies and local storage data.</p>
+            <button class="btn-primary" onclick="dumpData()">Dump Sensitive Data</button>
+            <div id="data-output" class="output-box">Waiting for command...</div>
+        </div>
+    </div>
+
+    <script>
+        function triggerXSS() {
+            // Standard alert box as requested
+            alert('XSS POC: <script>alert(1)<\/script> executed!');
+        }
+
+        function dumpData() {
+            const output = document.getElementById('data-output');
+            
+            // Simulate data if none exists (common in local file:// context)
+            if(!document.cookie) {
+                // Try to set a cookie (might fail in file://)
+                try { document.cookie = "session_token=fc_poc_7738291; path=/"; } catch(e){}
+            }
+            
+            // Always ensure we have something to show for the POC
+            const cookies = document.cookie || "session_token=fc_poc_7738291 (Simulated)";
+            
+            // LocalStorage usually works in file://
+            localStorage.setItem('user_config', '{"theme":"dark","admin":false}');
+            const local = JSON.stringify(localStorage);
+
+            output.innerHTML = `<strong>[COOKIES]</strong><br>${cookies}<br><br><strong>[LOCAL STORAGE]</strong><br>${local}`;
+            
+            anime({
+                targets: '#data-output',
+                borderColor: ['#333', '#00e676', '#333'],
+                boxShadow: ['0 0 0 rgba(0,230,118,0)', '0 0 20px rgba(0,230,118,0.3)', '0 0 0 rgba(0,230,118,0)'],
+                duration: 1000
+            });
+        }
+    </script>
+</body>
+</html>
